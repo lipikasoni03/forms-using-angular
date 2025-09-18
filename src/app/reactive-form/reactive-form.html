@@ -1,0 +1,58 @@
+<div class="container">
+  <h2 class="mt-5">Reactive Form</h2>
+  <div class="max-500">
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <div>
+      <div class="input-group">
+        <div class="input-group-prepend">
+          <span class="input-group-text" id="basic addon1">Name</span>
+        </div>
+        <input type="text" class="form-control" formControlName="name" placeholder="Please enter your name">
+      </div>
+      <div *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched" class="red">
+        <small *ngIf="userForm.get('name')?.errors?.['required']">Name is required</small>
+        <small *ngIf="userForm.get('name')?.errors?.['minlength']">Min 3 characters required</small>
+      </div>
+    </div>
+    <div>
+      <div class="mt-2 input-group">
+        <div class="input-group-prepend">
+          <span class="input-group-text" id="basic addon1">Father's Name</span>
+        </div>
+        <input type="text" class="form-control" formControlName="fname" placeholder="Please enter your Father's name">
+      </div>
+      <div *ngIf="userForm.get('fname')?.invalid && userForm.get('fname')?.touched" class="red">
+        <small *ngIf="userForm.get('fname')?.errors?.['required']">Father's Name is required</small>
+        <small *ngIf="userForm.get('fname')?.errors?.['minlength']">Min 3 characters required</small>
+      </div>
+    </div>
+    <div>
+      <div class="mt-2 input-group">
+        <div class="input-group-prepend">
+          <span class="input-group-text" id="basic addon1">Phone Number</span>
+        </div>
+        <input type="text" class="form-control" formControlName="mobile" placeholder="Please enter your Phone Number">
+      </div>
+      <div *ngIf="userForm.get('mobile')?.invalid && userForm.get('fname')?.touched" class="red">
+        <small *ngIf="userForm.get('mobile')?.errors?.['required']">Phone Number is required</small>
+        <small *ngIf="userForm.get('mobile')?.errors?.['minlength']">Min 3 characters required</small>
+      <small *ngIf="userForm.get('mobile')?.errors?.['maxlength']">Max 10 characters allowed</small>
+      </div>
+    </div>
+  <div>
+      <div class="mt-2 input-group">
+        <div class="input-group-prepend">
+          <span class="input-group-text" id="basic addon1">Email</span>
+        </div>
+        <input type="email" class="form-control" formControlName="email" placeholder="Please enter your email">
+      </div>
+      <div *ngIf="userForm.get('email')?.invalid && userForm.get('fname')?.touched" class="red">
+        <small *ngIf="userForm.get('email')?.errors?.['required']">Email is required</small>
+        <small *ngIf="userForm.get('email')?.errors?.['email']">Invalid email format</small>
+      </div>
+    </div>
+  <button class="btn btn-primary mt-4" type="submit" [disabled]="userForm.invalid">Submit</button>
+    <button class="btn btn-warning mt-4" type="button" (click)="onReset()">Reset</button>
+    </form>
+  </div>
+</div>
